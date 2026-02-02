@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For You ❤️</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 60px;
+      background: black;
+      color: white;
+      overflow: hidden;
+    }
+
+    .intro, .final, .question {
+      color: #f5f5f5;
+      position: relative;
+      z-index: 2;
+    }
+
+    .question {
+      font-size: 24px;
+      margin-bottom: 25px;
+    }
+
+    .intro, .final {
+      font-size: 26px;
+      margin: 40px;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 18px;
+      margin: 10px;
+      cursor: pointer;
+      border-radius: 10px;
+      border: none;
+      background-color: #ff69b4;
+      color: white;
+      z-index: 2;
+      position: relative;
+    }
+
+    button:hover {
+      opacity: 0.85;
+    }
+
+    #no {
+      position: absolute;
+      background-color: #555;
+      z-index: 3;
+    }
+
+    /* 🐝 FLOATING BEES */
+    .bee {
+      position: fixed;
+      left: -60px;
+      font-size: 28px;
+      opacity: 0.8;
+      animation: flyAcross linear infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes flyAcross {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(120vw);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🐝 BEES -->
+<div class="bee" style="top: 8%; animation-duration: 18s;">🐝</div>
+<div class="bee" style="top: 20%; animation-duration: 22s;">🐝</div>
+<div class="bee" style="top: 35%; animation-duration: 20s;">🐝</div>
+<div class="bee" style="top: 50%; animation-duration: 26s;">🐝</div>
+<div class="bee" style="top: 65%; animation-duration: 19s;">🐝</div>
+<div class="bee" style="top: 80%; animation-duration: 24s;">🐝</div>
+
+<!-- INTRO PAGE -->
+<div id="intro">
+  <div class="intro">
+    Happy Birthday, my favourite human 🎂❤️<br><br>
+    Thank you for being you — for the love, the laughs,
+    and for choosing me every day 💕<br><br>
+    I made something small for you… just us 🥰
+  </div>
+  <button onclick="startQuiz()">Start 💖</button>
+</div>
+
+<!-- QUIZ PAGE -->
+<div id="quiz" style="display:none;">
+  <div class="question" id="question"></div>
+  <div id="answers"></div>
+</div>
+
+<!-- FINAL PAGE -->
+<div id="final" style="display:none;">
+  <div class="final">
+    Yayyy!!! 💕💖<br><br>
+    Happy Birthday, love 🎂❤️<br><br>
+    I’m so grateful for you — today and always 🥰<br><br>
+    Now come here… hugs are mandatory 🤗
+  </div>
+</div>
+
+<script>
+  const questions = [
+    {
+      q: "Where did we first meet?",
+      a: ["Subway", "Yo China", "The Way Up Cafe", "The Chocolate Room"],
+      correct: 3
+    },
+    {
+      q: "What was your first Bumble message?",
+      a: ["Hey 👋", "Hi there!", "A GIF saying “Haayy”"],
+      correct: 2
+    },
+    {
+      q: "Which movie did we first watch together?",
+      a: ["The Kashmir Files", "Avatar", "Morbius"],
+      correct: 0
+    },
+    {
+      q: "What was my catchphrase on our honeymoon?",
+      a: [
+        "Mai apse bahut pyaal karta hu",
+        "Do you love me?",
+        "Mai bole ho laa hu"
+      ],
+      correct: 2
+    },
+    {
+      q: "Where did we first click our picture?",
+      a: [
+        "Outside Patisserie by other people",
+        "Inside Patisserie",
+        "Near a movie poster",
+        "In a mall"
+      ],
+      correct: 0
+    }
+  ];
+
+  let index = 0;
+
+  function startQuiz() {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("quiz").style.display = "block";
+    loadQuestion();
+  }
+
+  function loadQuestion() {
+    document.getElementById("question").innerText = questions[index].q;
+    const answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    questions[index].a.forEach((ans, i) => {
+      const btn = document.createElement("button");
+      btn.innerText = ans;
+      btn.onclick = () => {
+        if (i === questions[index].correct) {
+          index++;
+          if (index < questions.length) {
+            loadQuestion();
+          } else {
+            finalQuestion();
+          }
+        } else {
+          alert("Nope 😜 Try again!");
+        }
+      };
+      answersDiv.appendChild(btn);
+    });
+  }
+
+  function finalQuestion() {
+    document.getElementById("question").innerText =
+      "Will you be my Valentine this year and every year going forward? ❤️";
+    const answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    const yesBtn = document.createElement("button");
+    yesBtn.innerText = "YES 💖";
+    yesBtn.onclick = showFinalPage;
+
+    const noBtn = document.createElement("button");
+    noBtn.innerText = "NO 😈";
+    noBtn.id = "no";
+    noBtn.onmouseover = () => {
+      noBtn.style.left = Math.random() * 80 + "%";
+      noBtn.style.top = Math.random() * 80 + "%";
+    };
+
+    answersDiv.appendChild(yesBtn);
+    answersDiv.appendChild(noBtn);
+  }
+
+  function showFinalPage() {
+    document.getElementById("quiz").style.display = "none";
+    document.getElementById("final").style.display = "block";
+  }
+</script>
+
+</body>
+</html>
